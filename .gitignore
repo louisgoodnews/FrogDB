@@ -1,0 +1,138 @@
+ # ---- Python bytecode ----
+ __pycache__/
+ *.py[cod]
+ *$py.class
+ 
+ # ---- C extensions ----
+ *.so
+ 
+ # ---- Packaging / build artifacts ----
+ build/
+ dist/
+ wheelhouse/
+ *.egg-info/
+ .eggs/
+ *.egg
+ pip-wheel-metadata/
+ 
+ # ---- Installer logs ----
+ pip-log.txt
+ pip-delete-this-directory.txt
+ 
+ # ---- Unit test / coverage ----
+ .tox/
+ .nox/
+ .coverage
+ .coverage.*
+ htmlcov/
+ .cache/
+ pytestdebug.log
+ .pytest_cache/
+ nosetests.xml
+ coverage.xml
+ *.cover
+ *.py,cover
+ junit.xml
+ .hypothesis/
+ 
+ # ---- Type checking ----
+ .mypy_cache/
+ .dmypy.json
+ dmypy.json
+ .pyre/
+ .pytype/
+ .ruff_cache/
+ 
+ # ---- Cython ----
+ cython_debug/
+ 
+ # ---- Virtual environments ----
+ .venv/
+ venv/
+ env/
+ ENV/
+ .env
+ .env.*
+ .envrc
+ .python-version
+ # Keep example env files
+ !.env.example
+ 
+ # ---- Jupyter / IPython ----
+ .ipynb_checkpoints/
+ profile_default/
+ ipython_config.py
+ 
+ # ---- Project caches ----
+ __pypackages__/
+ *.cache/
+ 
+ # ---- Logs & temp ----
+ logs/
+ *.log
+ log/
+ tmp/
+ temp/
+ *.tmp
+ *.swp
+ *.swo
+ 
+ # ---- Documentation / site builds ----
+ docs/_build/
+ site/
+ 
+ # ---- Editors / IDEs ----
+ .vscode/
+ .idea/
+ *.sublime-project
+ *.sublime-workspace
+ .project
+ .settings/
+ *.code-workspace
+ .history/
+ 
+ # ---- OS files ----
+ .DS_Store
+ Thumbs.db
+ Desktop.ini
+ 
+ # ---- Data artifacts (adjust as needed) ----
+ data/
+ datasets/
+ *.sqlite3
+ *.db
+ *.db-journal
+ 
+ # ---- Node-related (in case docs or examples use it) ----
+ node_modules/
+ .pnpm-store/
+ .npm/
+ .yarn/
+ .yarn-cache/
+ 
+ # ---- Docker / Compose local files ----
+ # (Project uses a Dockerfile; ignore common local override files.)
+ docker-compose.override.yml
+ .docker/
+ 
+ # ---- Security / secrets (do not commit) ----
+ .secrets/
+ secrets.*
+ *.key
+ *.pem
+ *.crt
+ *.p12
+ 
+ # ---- Tooling ----
+ .pre-commit-cache/
+ .sourcery/
+ .bandit
+ 
+ # ---- Misc ----
+ # Byte-compiled backups or editor backups
+ *~
+ # Python wheels local dir
+ wheels/
+
+# ---- Project specific ----
+thirdparty/
