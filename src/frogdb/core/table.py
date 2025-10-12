@@ -9,9 +9,9 @@ import uuid
 from pathlib import Path
 from typing import Any, Final, Optional, Self
 
-from common.constants import CWD
+from frogdb.common.constants import CWD
 
-from utils.files import FileOpener, FileSaver
+from frogdb.utils.files import FileOpener, FileSaver
 
 
 class Table:
@@ -505,6 +505,15 @@ class Table:
             None,
         )
 
+    def get_all(self) -> dict[str, Any]:
+        """
+        Get all data from the table.
+
+        Returns:
+            dict[str, Any]: The data.
+        """
+        return self._data["values"]
+
     def get_definition(
         self,
         key: str,
@@ -586,6 +595,32 @@ class Table:
 
         # Return the identifier of the inserted data
         return index
+
+    def load(self) -> None:
+        """
+        Load the table from the file.
+
+        Returns:
+            None
+
+        Raises:
+            Exception: If any error occurs.
+        """
+
+        # Check, if the file exists
+        if not self.filepath.exists():
+            # Return early
+            return
+
+        try:
+            # Load the table from the file
+            data: dict[str, Any] = json.loads(FileOpener.open(path=self.filepath))
+
+            # Set the data of the table
+            self._data = data["data"]
+        except Exception as e:
+            # Re-raise the exception to the caller
+            raise e
 
     def pop(
         self,
@@ -1220,7 +1255,7 @@ class TableLoader:
         """
         try:
             # Open the file
-            data: dict[str, Any] = json.load(FileOpener.open(path))
+            data: dict[str, Any] = json.load(FileOpener.open(path=path))
 
             # Return the Table object to the caller
             return TableFactory.create(**data)

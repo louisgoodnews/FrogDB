@@ -1,0 +1,179 @@
+Metadata-Version: 2.4
+Name: frogdb
+Version: 0.1.0
+Summary: A lightweight, embeddable Python database library.
+Author-email: Louis Goodnews <louisgoodnews95@gmail.com>
+License: MIT License
+        
+        Copyright (c) 2025 Louis Goodnews
+        
+        Permission is hereby granted, free of charge, to any person obtaining a copy
+        of this software and associated documentation files (the "Software"), to deal
+        in the Software without restriction, including without limitation the rights
+        to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+        copies of the Software, and to permit persons to whom the Software is
+        furnished to do so, subject to the following conditions:
+        
+        The above copyright notice and this permission notice shall be included in all
+        copies or substantial portions of the Software.
+        
+        THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+        IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+        FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+        AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+        LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+        OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+        SOFTWARE.
+        
+        
+Project-URL: Homepage, https://github.com/louisgoodnews/FrogDB
+Project-URL: Repository, https://github.com/louisgoodnews/FrogDB
+Project-URL: Issues, https://github.com/louisgoodnews/FrogDB/issues
+Keywords: database,embedded,orm,query,python
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Developers
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3 :: Only
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Topic :: Database
+Classifier: Topic :: Software Development :: Libraries
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: aiofiles>=24.1.0
+Dynamic: license-file
+
+# FrogDB
+
+A lightweight, embeddable Python database library. FrogDB aims to provide a simple developer experience with a clear path from in-memory experimentation to durable, indexed storage with an ORM and query builder.
+
+> Status: Early development (version `0.1.0`). APIs may change.
+
+---
+
+## Features (Planned and Ongoing)
+- **Core**: Simple `FrogDB` instance wrapping a `Database` with `Table` management.
+- **Querying & Filtering**: Rich operators, boolean logic, projections, sorting, pagination.
+- **Indexes**: B-Tree (range), Hash (equality), Inverted (text), compound, TTL.
+- **Transactions**: Optimistic concurrency control, WAL-backed durability.
+- **ORM**: Typed fields, validation, relationships, query builder, migrations.
+- **Tooling**: CLI, admin UI (optional), explain plans, metrics, logging.
+
+See `NEXT_STEPS.md` for the detailed roadmap and milestones.
+
+---
+
+## Installation
+
+Local editable install for development:
+
+```bash
+git clone https://github.com/louisgoodnews/FrogDB.git
+cd FrogDB
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e .
+```
+
+> Dependencies are managed via `requirements.txt`. The project exposes its version via `src/frogdb/__init__.py`.
+
+---
+
+## Quickstart
+
+Create a database instance using `FrogDB`:
+
+```python
+from frogdb import FrogDB
+
+# Create an in-memory (or path-backed) database instance
+# name is required; an optional pathlib.Path can be provided for persistence
+
+db = FrogDB(name="example-db")
+
+# Access the underlying Database if needed
+underlying = db.database
+
+# Future steps (see NEXT_STEPS.md):
+# - Create/open tables
+# - Insert/query documents or rows
+# - Define ORM models and perform typed queries
+```
+
+> Exported symbols (via `frogdb/__init__.py`): `FrogDB`, `Database`, `DatabaseBuilder`, `DatabaseFactory`, `Table`, `TableBuilder`, `TableFactory`.
+
+---
+
+## Project Structure
+
+```
+FrogDB/
+├─ src/
+│  └─ frogdb/
+│     ├─ __init__.py            # Exposes public API and __version__ (0.1.0)
+│     ├─ core/
+│     │  ├─ core.py             # FrogDB wrapper class
+│     │  ├─ database.py         # Database implementation and factory
+│     │  └─ table.py            # Table implementation and factory
+│     ├─ debug.py               # Debug entrypoint (WIP)
+│     └─ main.py                # Library main (WIP)
+├─ tests/                       # Tests (WIP)
+├─ docs/                        # Sphinx docs scaffolding (WIP)
+├─ NEXT_STEPS.md                # Roadmap and milestones
+├─ LICENSE                      # MIT License
+├─ requirements.txt             # Runtime/dev dependencies
+└─ setup.py / pyproject.toml    # Packaging (WIP)
+```
+
+---
+
+## Roadmap
+
+A living roadmap is maintained in `NEXT_STEPS.md`. Highlights:
+- Core query/filter operators and boolean logic
+- Type-aware comparisons and null semantics
+- Sort, pagination, aggregations, and query planning (`EXPLAIN`)
+- ORM with fields, validators, relationships, and migrations
+- Index types and maintenance
+- Transactions and durability
+- Tooling, observability, and benchmarks
+
+---
+
+## Development
+
+- **Environment**: Use a virtual environment (`.venv`) and install in editable mode.
+- **Checks/Formatting**: Consider adding tools such as `ruff`/`black`/`mypy` (config scaffolding may be added later).
+- **Tests**: Place tests under `tests/`. Run your preferred Python test runner.
+- **Docs**: Sphinx scaffolding exists in `docs/` and can be expanded as APIs stabilize.
+
+---
+
+## Contributing
+
+Contributions are welcome! Please see:
+- `CONTRIBUTING.md`
+- `CODE_OF_CONDUCT.md`
+- `ISSUE_TEMPLATE.md`
+
+Before submitting a PR:
+- **Scope clearly** and reference any relevant items from `NEXT_STEPS.md`.
+- **Add tests** for new functionality.
+- **Document** public APIs in docstrings.
+
+---
+
+## License
+
+This project is licensed under the MIT License. See `LICENSE` for details.
+
+---
+
+## Acknowledgements
+
+- Initial design and implementation by Louis Goodnews.
+- Thanks to the open-source community for inspiration and best practices.
+

@@ -6,8 +6,8 @@ Date: 2025-10-05
 from pathlib import Path
 from typing import Final, Optional
 
-from core.database import Database, DatabaseFactory
-from core.table import Table, TableFactory
+from frogdb.core.database import Database, DatabaseFactory
+from frogdb.core.table import Table, TableFactory
 
 
 class FrogDB:

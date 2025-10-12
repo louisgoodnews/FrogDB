@@ -6,7 +6,8 @@ Date: 2025-10-05
 from typing import Final
 
 from pathlib import Path
-from utils.files import FileOpener, FileSaver
+
+from frogdb.utils.files import FileOpener, FileSaver
 
 
 def open_file(

@@ -8,7 +8,7 @@ import aiofiles
 from pathlib import Path
 from typing import Final
 
-from utils.constants import loop, LOCK
+from frogdb.utils.constants import loop, LOCK
 
 
 class FileOpener:

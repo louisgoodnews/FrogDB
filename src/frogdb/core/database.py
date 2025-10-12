@@ -9,10 +9,10 @@ import uuid
 from pathlib import Path
 from typing import Any, Final, Optional, Self, Union
 
-from common.constants import CWD
-from core.table import Table, TableFactory
+from frogdb.common.constants import CWD
+from frogdb.core.table import Table, TableFactory
 
-from utils.files import FileOpener, FileSaver
+from frogdb.utils.files import FileOpener, FileSaver
 
 
 class Database:
@@ -455,9 +455,7 @@ class Database:
             Table,
         ):
             # Raise a ValueError exception
-            raise ValueError(
-                f"Expected value to be an instance of Table got {type(value)} instead"
-            )
+            raise ValueError(f"Expected value to be an instance of Table got {type(value)} instead")
 
         # Set the value of the passed key
         self._data["values"][key] = value
@@ -611,9 +609,7 @@ class Database:
             Table,
         ):
             # Raise a ValueError exception
-            raise ValueError(
-                f"Expected table to be an instance of Table got {type(table)} instead"
-            )
+            raise ValueError(f"Expected table to be an instance of Table got {type(table)} instead")
 
         # Convert the table to a dictionary
         data: dict[str, Any] = table.to_dict()
@@ -638,6 +634,32 @@ class Database:
 
         # Return the identifier of the inserted data
         return index
+
+    def load(self) -> None:
+        """
+        Load the database from the file.
+
+        Returns:
+            None
+
+        Raises:
+            Exception: If any error occurs.
+        """
+
+        # Check, if the file exists
+        if not self.filepath.exists():
+            # Return early
+            return
+
+        try:
+            # Load the database from the file
+            data: dict[str, Any] = json.loads(FileOpener.open(path=self.filepath))
+
+            # Set the data of the database
+            self._data = data["data"]
+        except Exception as e:
+            # Re-raise the exception to the caller
+            raise e
 
     def pop(
         self,
