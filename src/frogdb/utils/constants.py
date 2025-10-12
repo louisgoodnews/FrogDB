@@ -5,7 +5,7 @@ Date: 2025-10-05
 
 import asyncio
 
-from typing import Final
+from typing import Final, Optional
 
 
 # ---- Constants ----
